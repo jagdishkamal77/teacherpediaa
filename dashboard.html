@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard – TeacherPediaa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="dashboard-page">
+
+<header class="site-header" role="banner">
+  <div class="header-inner">
+    <a href="index.html" class="header-logo"><img src="assets/logo.svg" alt="TeacherPediaa" class="logo-light"><img src="assets/logo-dark.svg" alt="TeacherPediaa" class="logo-dark"></a>
+    <nav class="header-nav" aria-label="Main navigation">
+      <a href="index.html" class="nav-link">🏠 Home</a>
+      <a href="courses.html" class="nav-link">📚 Courses</a>
+      <a href="dashboard.html" class="nav-link">📊 Dashboard</a>
+      <a href="progress.html" class="nav-link">📈 Progress</a>
+      <a href="achievements.html" class="nav-link">🏆 Achievements</a>
+    </nav>
+    <div class="header-right">
+      <button class="dark-toggle" id="darkToggle" aria-label="Toggle dark mode"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+      <a href="profile.html" class="user-avatar" id="headerAvatar" aria-label="User profile">AS</a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<aside class="mobile-sidebar" id="mobileSidebar">
+  <div class="sidebar-header"><a href="index.html"><img src="assets/logo.svg" alt="TeacherPediaa" style="height:36px"></a><button class="sidebar-close" id="sidebarClose">✕</button></div>
+  <nav class="sidebar-nav">
+    <a href="index.html" class="nav-link">🏠 Home</a>
+    <a href="courses.html" class="nav-link">📚 Courses</a>
+    <a href="dashboard.html" class="nav-link">📊 Dashboard</a>
+    <a href="progress.html" class="nav-link">📈 Progress</a>
+    <a href="achievements.html" class="nav-link">🏆 Achievements</a>
+    <a href="profile.html" class="nav-link">👤 Profile</a>
+  </nav>
+  <div class="sidebar-footer"><div class="sidebar-user" id="sidebarUser"><div class="user-avatar sidebar-avatar">AS</div><div class="user-info"><div class="name">Arjun Singh</div><div class="email">arjun@email.com</div></div></div></div>
+</aside>
+
+<main>
+  <!-- Welcome Banner -->
+  <section class="welcome-banner" aria-label="Welcome">
+    <div class="container">
+      <div class="welcome-inner">
+        <div class="welcome-text">
+          <h1>Welcome back, <span id="welcomeName">Learner</span>! 👋</h1>
+          <p>Ready to continue your learning journey? You're doing great!</p>
+        </div>
+        <div class="welcome-date" id="welcomeDate"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Row -->
+  <div class="container">
+    <div class="stats-row" role="list" aria-label="Learning statistics">
+      <div class="stat-card" role="listitem">
+        <div class="stat-icon stat-icon-primary">📚</div>
+        <div class="stat-content">
+          <div class="stat-value" id="statEnrolled">0</div>
+          <div class="stat-label">Courses Enrolled</div>
+          <div class="stat-change positive">↑ Keep going!</div>
+        </div>
+      </div>
+      <div class="stat-card" role="listitem">
+        <div class="stat-icon stat-icon-secondary">✅</div>
+        <div class="stat-content">
+          <div class="stat-value" id="statLessons">0</div>
+          <div class="stat-label">Lessons Completed</div>
+          <div class="stat-change positive">↑ Great progress!</div>
+        </div>
+      </div>
+      <div class="stat-card" role="listitem">
+        <div class="stat-icon stat-icon-warning">🏅</div>
+        <div class="stat-content">
+          <div class="stat-value" id="statBadges">0</div>
+          <div class="stat-label">Badges Earned</div>
+          <div class="stat-change positive">↑ Unlock more!</div>
+        </div>
+      </div>
+      <div class="stat-card" role="listitem">
+        <div class="stat-icon stat-icon-success">🔥</div>
+        <div class="stat-content">
+          <div class="stat-value" id="statStreak">0</div>
+          <div class="stat-label">Day Streak</div>
+          <div class="stat-change positive">↑ Keep it up!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Dashboard Content -->
+  <div class="container dashboard-content">
+    <div class="dashboard-grid">
+      <!-- Left: My Courses -->
+      <div>
+        <div class="section-title">
+          <h2><div class="title-icon">📚</div> My Courses</h2>
+          <a href="courses.html" class="btn btn-outline btn-sm">Browse More</a>
+        </div>
+        <div class="course-cards-grid" id="myCourses"></div>
+
+        <!-- Quick Actions -->
+        <div class="section-title mt-3" style="margin-top:2rem">
+          <h2><div class="title-icon">⚡</div> Quick Actions</h2>
+        </div>
+        <div class="grid-2" style="gap:1rem">
+          <a href="courses.html" class="card card-body" style="text-decoration:none;display:flex;align-items:center;gap:1rem;transition:all var(--transition)">
+            <span style="font-size:2rem">🔍</span>
+            <div><div style="font-family:var(--font-heading);font-weight:700">Find New Courses</div><div style="font-size:0.8rem;color:var(--color-text-muted)">Browse 500+ courses</div></div>
+          </a>
+          <a href="quiz.html?course=1" class="card card-body" style="text-decoration:none;display:flex;align-items:center;gap:1rem;transition:all var(--transition)">
+            <span style="font-size:2rem">📝</span>
+            <div><div style="font-family:var(--font-heading);font-weight:700">Take a Quiz</div><div style="font-size:0.8rem;color:var(--color-text-muted)">Test your knowledge</div></div>
+          </a>
+          <a href="progress.html" class="card card-body" style="text-decoration:none;display:flex;align-items:center;gap:1rem;transition:all var(--transition)">
+            <span style="font-size:2rem">📈</span>
+            <div><div style="font-family:var(--font-heading);font-weight:700">View Progress</div><div style="font-size:0.8rem;color:var(--color-text-muted)">Track your stats</div></div>
+          </a>
+          <a href="achievements.html" class="card card-body" style="text-decoration:none;display:flex;align-items:center;gap:1rem;transition:all var(--transition)">
+            <span style="font-size:2rem">🏆</span>
+            <div><div style="font-family:var(--font-heading);font-weight:700">Achievements</div><div style="font-size:0.8rem;color:var(--color-text-muted)">View your badges</div></div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Sidebar -->
+      <div>
+        <!-- Upcoming -->
+        <div class="widget">
+          <div class="widget-title">📅 Upcoming</div>
+          <div id="upcomingList"></div>
+        </div>
+        <!-- Streak -->
+        <div class="widget streak-widget">
+          <div style="font-family:var(--font-heading);font-weight:800;font-size:0.95rem;margin-bottom:0.5rem">🔥 Learning Streak</div>
+          <div class="streak-number" id="streakNumber">0</div>
+          <div class="streak-label">days in a row</div>
+          <div class="streak-days" id="streakDays"></div>
+        </div>
+        <!-- Links -->
+        <div class="widget">
+          <div class="widget-title">🔗 Quick Links</div>
+          <div style="display:flex;flex-direction:column;gap:0.5rem">
+            <a href="profile.html" class="btn btn-outline btn-sm" style="justify-content:flex-start;gap:0.5rem">👤 Edit Profile</a>
+            <a href="achievements.html" class="btn btn-outline btn-sm" style="justify-content:flex-start;gap:0.5rem">🏅 My Badges</a>
+            <a href="admin.html" class="btn btn-outline btn-sm" style="justify-content:flex-start;gap:0.5rem">⚙️ Admin Panel</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-main"><div class="container"><div class="footer-grid">
+    <div class="footer-brand"><a href="index.html" class="footer-logo"><img src="assets/logo-dark.svg" alt="TeacherPediaa" style="height:40px"></a><p class="footer-tagline">Empowering Learning, Enriching Minds!</p></div>
+    <div><h4 class="footer-heading">Navigation</h4><nav class="footer-links"><a href="index.html" class="footer-link">Home</a><a href="courses.html" class="footer-link">Courses</a><a href="progress.html" class="footer-link">Progress</a></nav></div>
+    <div><h4 class="footer-heading">Stay Updated</h4><div class="newsletter-form"><input type="email" class="newsletter-input" placeholder="Your email"><button class="newsletter-btn">Subscribe</button></div></div>
+  </div></div></div>
+  <div class="footer-bottom"><div class="container"><div class="footer-bottom-inner"><p class="footer-copyright">© 2025 <span>TeacherPediaa</span>. All rights reserved.</p><div class="footer-legal"><a href="#">Privacy</a><a href="#">Terms</a></div></div></div></div>
+</footer>
+
+<div class="toast-container" aria-live="polite"></div>
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

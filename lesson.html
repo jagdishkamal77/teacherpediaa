@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson – TeacherPediaa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/course.css">
+</head>
+<body>
+
+<header class="site-header" role="banner">
+  <div class="header-inner">
+    <a href="index.html" class="header-logo"><img src="assets/logo.svg" alt="TeacherPediaa" class="logo-light"><img src="assets/logo-dark.svg" alt="TeacherPediaa" class="logo-dark"></a>
+    <nav class="header-nav">
+      <a href="courses.html" class="nav-link">📚 Courses</a>
+      <a href="dashboard.html" class="nav-link">📊 Dashboard</a>
+    </nav>
+    <div class="header-right">
+      <button class="dark-toggle" id="darkToggle" aria-label="Toggle dark mode"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+      <a href="profile.html" class="user-avatar" id="headerAvatar">AS</a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<aside class="mobile-sidebar" id="mobileSidebar">
+  <div class="sidebar-header"><a href="index.html"><img src="assets/logo.svg" alt="TeacherPediaa" style="height:36px"></a><button class="sidebar-close" id="sidebarClose">✕</button></div>
+  <nav class="sidebar-nav">
+    <a href="courses.html" class="nav-link">📚 Courses</a>
+    <a href="dashboard.html" class="nav-link">📊 Dashboard</a>
+    <a href="profile.html" class="nav-link">👤 Profile</a>
+  </nav>
+  <div class="sidebar-footer"><div class="sidebar-user" id="sidebarUser"><div class="user-avatar sidebar-avatar">AS</div><div class="user-info"><div class="name">Arjun Singh</div><div class="email">arjun@email.com</div></div></div></div>
+</aside>
+
+<main id="lessonPage">
+  <div class="lesson-layout">
+    <!-- Main Content -->
+    <div class="lesson-main">
+      <div style="margin-bottom:1rem;font-size:0.875rem;color:var(--color-text-muted)">
+        <a href="courses.html" style="color:var(--color-text-muted)">Courses</a> →
+        <a href="#" id="lessonCourseName" style="color:var(--color-primary)">Course Name</a>
+      </div>
+      <!-- Video Placeholder -->
+      <div class="lesson-video-placeholder">
+        <div class="video-play-btn" onclick="TP.showToast('Video player would load here 🎬','info')">▶</div>
+        <div class="video-label">Click to play lesson video</div>
+      </div>
+
+      <h2 class="lesson-title" id="lessonTitle">Lesson Title</h2>
+      <p style="color:var(--color-text-muted);font-size:0.9rem;margin-bottom:1.5rem">Take your time to understand the concepts. Pause and replay as needed.</p>
+
+      <!-- Lesson Content -->
+      <div class="card card-body" style="margin-bottom:1.5rem">
+        <h4 style="margin-bottom:0.875rem">📝 Lesson Notes</h4>
+        <p>In this lesson, we explore the foundational concepts required to master this topic. Follow along with the video and take notes on the key points covered.</p>
+        <ul style="margin-top:0.75rem;display:flex;flex-direction:column;gap:0.5rem;padding-left:1rem;list-style:disc">
+          <li style="font-size:0.9rem;color:var(--color-text-muted)">Key concept #1: Understanding the basics</li>
+          <li style="font-size:0.9rem;color:var(--color-text-muted)">Key concept #2: Practical applications</li>
+          <li style="font-size:0.9rem;color:var(--color-text-muted)">Key concept #3: Common mistakes to avoid</li>
+        </ul>
+      </div>
+
+      <div class="lesson-nav-buttons">
+        <button class="btn btn-outline" id="prevLessonBtn">← Previous</button>
+        <button class="btn btn-primary" id="markCompleteBtn">✓ Mark as Complete</button>
+        <button class="btn btn-secondary" id="nextLessonBtn">Next →</button>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="lesson-sidebar" aria-label="Course curriculum">
+      <div class="lesson-sidebar-header">
+        <h3>Course Content</h3>
+        <div class="lesson-sidebar-progress" id="lessonCourseProgress">0 / 0 lessons</div>
+        <div class="progress-bar" style="margin-top:0.5rem"><div class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div class="lesson-sidebar-list" id="lessonSidebarList"></div>
+    </aside>
+  </div>
+</main>
+
+<div class="toast-container" aria-live="polite"></div>
+<script src="js/main.js"></script>
+<script src="js/course.js"></script>
+</body>
+</html>

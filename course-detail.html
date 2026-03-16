@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Detail – TeacherPediaa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/course.css">
+</head>
+<body>
+
+<header class="site-header" role="banner">
+  <div class="header-inner">
+    <a href="index.html" class="header-logo"><img src="assets/logo.svg" alt="TeacherPediaa" class="logo-light"><img src="assets/logo-dark.svg" alt="TeacherPediaa" class="logo-dark"></a>
+    <nav class="header-nav">
+      <a href="index.html" class="nav-link">🏠 Home</a>
+      <a href="courses.html" class="nav-link">📚 Courses</a>
+      <a href="dashboard.html" class="nav-link">📊 Dashboard</a>
+      <a href="progress.html" class="nav-link">📈 Progress</a>
+      <a href="achievements.html" class="nav-link">🏆 Achievements</a>
+    </nav>
+    <div class="header-right">
+      <button class="dark-toggle" id="darkToggle" aria-label="Toggle dark mode"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+      <a href="profile.html" class="user-avatar" id="headerAvatar">AS</a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<aside class="mobile-sidebar" id="mobileSidebar">
+  <div class="sidebar-header"><a href="index.html"><img src="assets/logo.svg" alt="TeacherPediaa" style="height:36px"></a><button class="sidebar-close" id="sidebarClose">✕</button></div>
+  <nav class="sidebar-nav">
+    <a href="index.html" class="nav-link">🏠 Home</a>
+    <a href="courses.html" class="nav-link">📚 Courses</a>
+    <a href="dashboard.html" class="nav-link">📊 Dashboard</a>
+    <a href="profile.html" class="nav-link">👤 Profile</a>
+  </nav>
+  <div class="sidebar-footer"><div class="sidebar-user" id="sidebarUser"><div class="user-avatar sidebar-avatar">AS</div><div class="user-info"><div class="name">Arjun Singh</div><div class="email">arjun@email.com</div></div></div></div>
+</aside>
+
+<main>
+  <section class="course-detail-hero" id="courseDetailHero">
+    <div class="container">
+      <div style="margin-bottom:0.75rem"><a href="courses.html" style="color:#64748b;font-size:0.875rem;text-decoration:none">← Back to Courses</a></div>
+      <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.75rem">
+        <span class="badge-pill badge-pill-primary" id="detailCategory">Category</span>
+        <span class="badge-pill badge-pill-secondary" id="detailLevel">Level</span>
+      </div>
+      <h1 id="detailTitle">Course Title</h1>
+      <p id="detailSubtitle" style="color:#94a3b8;max-width:700px;margin-top:0.5rem"></p>
+      <div class="course-detail-meta">
+        <div class="course-meta-item">⭐ <strong id="detailRating">4.8</strong></div>
+        <div class="course-meta-item">👥 <span id="detailStudents">0</span></div>
+        <div class="course-meta-item">⏱ <span id="detailDuration">0h</span></div>
+        <div class="course-meta-item">📚 <span id="detailLessons">0</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="course-detail-layout">
+      <!-- Main Content -->
+      <div>
+        <nav class="tabs-nav" role="tablist">
+          <button class="tab-btn active" data-tab="overview" role="tab" aria-selected="true">Overview</button>
+          <button class="tab-btn" data-tab="curriculum" role="tab" aria-selected="false">Curriculum</button>
+          <button class="tab-btn" data-tab="instructor" role="tab" aria-selected="false">Instructor</button>
+          <button class="tab-btn" data-tab="reviews" role="tab" aria-selected="false">Reviews</button>
+        </nav>
+
+        <!-- Overview Tab -->
+        <div id="tab-overview" class="tab-content active" role="tabpanel">
+          <h3>About This Course</h3>
+          <p id="overviewDesc" style="margin-top:0.75rem;font-size:0.95rem;line-height:1.8"></p>
+          <div class="grid-2 mt-3">
+            <div class="card card-body">
+              <div style="font-family:var(--font-heading);font-weight:800;margin-bottom:0.75rem">📌 What You'll Learn</div>
+              <ul style="display:flex;flex-direction:column;gap:0.5rem">
+                <li style="display:flex;gap:0.5rem;font-size:0.875rem"><span style="color:var(--color-success)">✓</span> Core concepts and foundations</li>
+                <li style="display:flex;gap:0.5rem;font-size:0.875rem"><span style="color:var(--color-success)">✓</span> Hands-on practical projects</li>
+                <li style="display:flex;gap:0.5rem;font-size:0.875rem"><span style="color:var(--color-success)">✓</span> Industry best practices</li>
+                <li style="display:flex;gap:0.5rem;font-size:0.875rem"><span style="color:var(--color-success)">✓</span> Real-world problem solving</li>
+              </ul>
+            </div>
+            <div class="card card-body">
+              <div style="font-family:var(--font-heading);font-weight:800;margin-bottom:0.75rem">📋 Requirements</div>
+              <ul style="display:flex;flex-direction:column;gap:0.5rem">
+                <li style="display:flex;gap:0.5rem;font-size:0.875rem"><span>•</span> Basic computer knowledge</li>
+                <li style="display:flex;gap:0.5rem;font-size:0.875rem"><span>•</span> Stable internet connection</li>
+                <li style="display:flex;gap:0.5rem;font-size:0.875rem"><span>•</span> Dedication to learn</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Curriculum Tab -->
+        <div id="tab-curriculum" class="tab-content" role="tabpanel">
+          <h3>Course Curriculum</h3>
+          <p style="margin:0.5rem 0 1.5rem;font-size:0.875rem;color:var(--color-text-muted)">All lessons are included when you enroll.</p>
+          <div id="curriculumList"></div>
+        </div>
+
+        <!-- Instructor Tab -->
+        <div id="tab-instructor" class="tab-content" role="tabpanel">
+          <div class="card card-body">
+            <div style="display:flex;align-items:flex-start;gap:1.5rem">
+              <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--color-primary),var(--color-primary-dark));display:flex;align-items:center;justify-content:center;font-size:2rem;color:white;flex-shrink:0">👨‍🏫</div>
+              <div>
+                <h3 style="margin-bottom:0.3rem" id="instructorName">Instructor</h3>
+                <p style="color:var(--color-primary);font-weight:600;font-size:0.875rem;margin-bottom:0.75rem">Subject Matter Expert</p>
+                <p style="font-size:0.9rem">An experienced educator with 10+ years of teaching experience. Known for making complex topics simple and engaging for students at all levels.</p>
+                <div style="display:flex;gap:1.5rem;margin-top:1rem;flex-wrap:wrap">
+                  <div style="font-size:0.85rem"><strong>⭐ 4.8</strong> Avg Rating</div>
+                  <div style="font-size:0.85rem"><strong>👥 8,000+</strong> Students</div>
+                  <div style="font-size:0.85rem"><strong>📚 5</strong> Courses</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reviews Tab -->
+        <div id="tab-reviews" class="tab-content" role="tabpanel">
+          <div style="display:flex;flex-direction:column;gap:1.25rem">
+            <div class="card card-body">
+              <div style="display:flex;align-items:flex-start;gap:1rem">
+                <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#f97316,#ea580c);display:flex;align-items:center;justify-content:center;font-size:0.875rem;color:white;font-weight:700;flex-shrink:0">RS</div>
+                <div style="flex:1">
+                  <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.4rem">
+                    <strong>Rohit Sharma</strong>
+                    <div class="stars" style="font-size:0.85rem">★★★★★</div>
+                    <span style="font-size:0.75rem;color:var(--color-text-muted)">2 days ago</span>
+                  </div>
+                  <p style="font-size:0.9rem">Excellent course! Very detailed and easy to follow. The examples are practical and relevant.</p>
+                </div>
+              </div>
+            </div>
+            <div class="card card-body">
+              <div style="display:flex;align-items:flex-start;gap:1rem">
+                <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#1d4ed8);display:flex;align-items:center;justify-content:center;font-size:0.875rem;color:white;font-weight:700;flex-shrink:0">AP</div>
+                <div style="flex:1">
+                  <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.4rem">
+                    <strong>Ananya Patel</strong>
+                    <div class="stars" style="font-size:0.85rem">★★★★★</div>
+                    <span style="font-size:0.75rem;color:var(--color-text-muted)">1 week ago</span>
+                  </div>
+                  <p style="font-size:0.9rem">Best free course I've found. The instructor explains everything clearly and the quizzes are helpful.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Enroll Card Sidebar -->
+      <div>
+        <div class="enroll-card" aria-label="Enrollment">
+          <div class="enroll-card-preview" id="detailHeroThumb" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8)">
+            <span id="detailEmoji" style="font-size:4rem;position:relative;z-index:1">📚</span>
+            <div class="play-overlay">
+              <div class="play-btn">▶</div>
+            </div>
+          </div>
+          <div class="enroll-card-body">
+            <div class="enroll-price free">Free</div>
+            <button class="enroll-full-btn" id="enrollBtn">🚀 Enroll Now — It's Free!</button>
+            <button class="btn btn-outline" style="width:100%" onclick="TP.showToast('Added to wishlist! ❤️','info')">♡ Add to Wishlist</button>
+            <div class="enroll-features">
+              <div class="enroll-feature"><span class="icon">✓</span> Lifetime access</div>
+              <div class="enroll-feature"><span class="icon">✓</span> Certificate on completion</div>
+              <div class="enroll-feature"><span class="icon">✓</span> Mobile-friendly</div>
+              <div class="enroll-feature"><span class="icon">✓</span> Earn XP & badges</div>
+              <div class="enroll-feature"><span class="icon">✓</span> 100% Free — Always</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-main"><div class="container"><div class="footer-grid">
+    <div class="footer-brand"><a href="index.html" class="footer-logo"><img src="assets/logo-dark.svg" alt="TeacherPediaa" style="height:40px"></a><p class="footer-tagline">Empowering Learning, Enriching Minds!</p></div>
+    <div><h4 class="footer-heading">Navigation</h4><nav class="footer-links"><a href="index.html" class="footer-link">Home</a><a href="courses.html" class="footer-link">Courses</a><a href="dashboard.html" class="footer-link">Dashboard</a></nav></div>
+    <div><h4 class="footer-heading">Stay Updated</h4><div class="newsletter-form"><input type="email" class="newsletter-input" placeholder="Your email"><button class="newsletter-btn">Subscribe</button></div></div>
+  </div></div></div>
+  <div class="footer-bottom"><div class="container"><div class="footer-bottom-inner"><p class="footer-copyright">© 2025 <span>TeacherPediaa</span>. All rights reserved.</p><div class="footer-legal"><a href="#">Privacy</a><a href="#">Terms</a></div></div></div></div>
+</footer>
+
+<div class="toast-container" aria-live="polite"></div>
+<script src="js/main.js"></script>
+<script src="js/course.js"></script>
+<script>
+  // Set overview description from course data
+  document.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const id = parseInt(params.get('id')) || 1;
+    const courses = TP.getCourses();
+    const course = courses.find(c => c.id === id);
+    if (course) {
+      const overviewEl = document.getElementById('overviewDesc');
+      const instructorEl = document.getElementById('instructorName');
+      if (overviewEl) overviewEl.textContent = course.description;
+      if (instructorEl) instructorEl.textContent = course.instructor;
+    }
+  });
+</script>
+</body>
+</html>

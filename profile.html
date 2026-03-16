@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile – TeacherPediaa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/profile.css">
+</head>
+<body class="profile-page">
+
+<header class="site-header" role="banner">
+  <div class="header-inner">
+    <a href="index.html" class="header-logo"><img src="assets/logo.svg" alt="TeacherPediaa" class="logo-light"><img src="assets/logo-dark.svg" alt="TeacherPediaa" class="logo-dark"></a>
+    <nav class="header-nav">
+      <a href="index.html" class="nav-link">🏠 Home</a>
+      <a href="courses.html" class="nav-link">📚 Courses</a>
+      <a href="dashboard.html" class="nav-link">📊 Dashboard</a>
+      <a href="progress.html" class="nav-link">📈 Progress</a>
+      <a href="achievements.html" class="nav-link">🏆 Achievements</a>
+    </nav>
+    <div class="header-right">
+      <button class="dark-toggle" id="darkToggle" aria-label="Toggle dark mode"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+      <a href="profile.html" class="user-avatar" id="headerAvatar">AS</a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<aside class="mobile-sidebar" id="mobileSidebar">
+  <div class="sidebar-header"><a href="index.html"><img src="assets/logo.svg" style="height:36px" alt="TeacherPediaa"></a><button class="sidebar-close" id="sidebarClose">✕</button></div>
+  <nav class="sidebar-nav">
+    <a href="index.html" class="nav-link">🏠 Home</a>
+    <a href="courses.html" class="nav-link">📚 Courses</a>
+    <a href="dashboard.html" class="nav-link">📊 Dashboard</a>
+    <a href="progress.html" class="nav-link">📈 Progress</a>
+    <a href="achievements.html" class="nav-link">🏆 Achievements</a>
+    <a href="profile.html" class="nav-link">👤 Profile</a>
+  </nav>
+  <div class="sidebar-footer"><div class="sidebar-user" id="sidebarUser"><div class="user-avatar sidebar-avatar">AS</div><div class="user-info"><div class="name">Arjun Singh</div><div class="email">arjun@email.com</div></div></div></div>
+</aside>
+
+<main>
+  <!-- Profile Hero -->
+  <section class="profile-hero" aria-label="Profile header">
+    <div class="container">
+      <div class="profile-hero-inner">
+        <div class="profile-avatar-wrapper">
+          <div class="profile-avatar" id="profileAvatar" role="button" tabindex="0" aria-label="Change avatar color">
+            AS
+            <div class="avatar-change-overlay">✏️</div>
+          </div>
+          <div class="avatar-color-picker" id="avatarColorPicker" role="dialog" aria-label="Choose avatar color"></div>
+        </div>
+        <div>
+          <h1 id="profileHeroName">Arjun Singh</h1>
+          <p class="profile-email" id="profileHeroEmail">arjun@email.com</p>
+          <div class="profile-hero-badges" id="profileHeroBadges"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="profile-layout">
+      <!-- Left Column -->
+      <div>
+        <!-- Personal Info -->
+        <div class="profile-info-card">
+          <div class="profile-card-title">👤 Personal Information</div>
+          <div class="editable-field">
+            <div class="field-icon">✏️</div>
+            <div class="field-content">
+              <div class="field-label">Full Name</div>
+              <input type="text" class="field-input" id="fieldName" placeholder="Your full name" aria-label="Full name">
+            </div>
+          </div>
+          <div class="editable-field">
+            <div class="field-icon">📧</div>
+            <div class="field-content">
+              <div class="field-label">Email Address</div>
+              <input type="email" class="field-input" id="fieldEmail" placeholder="Your email" aria-label="Email address">
+            </div>
+          </div>
+          <div class="editable-field">
+            <div class="field-icon">📝</div>
+            <div class="field-content">
+              <div class="field-label">Bio</div>
+              <textarea class="field-input" id="fieldBio" placeholder="Tell us about yourself..." rows="3" aria-label="Bio"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini Stats -->
+        <div class="profile-info-card">
+          <div class="profile-card-title">📊 My Stats</div>
+          <div class="profile-stats-mini">
+            <div class="mini-stat"><div class="mini-stat-value" id="miniStatXP">0</div><div class="mini-stat-label">XP Points</div></div>
+            <div class="mini-stat"><div class="mini-stat-value" id="miniStatStreak">0</div><div class="mini-stat-label">Day Streak 🔥</div></div>
+            <div class="mini-stat"><div class="mini-stat-value" id="miniStatCourses">0</div><div class="mini-stat-label">Courses</div></div>
+            <div class="mini-stat"><div class="mini-stat-value" id="miniStatLessons">0</div><div class="mini-stat-label">Lessons Done</div></div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="profile-info-card">
+          <div class="profile-card-title">⚡ Quick Actions</div>
+          <div style="display:flex;flex-direction:column;gap:0.5rem">
+            <a href="courses.html" class="btn btn-outline" style="justify-content:flex-start;gap:0.5rem">📚 Browse Courses</a>
+            <a href="achievements.html" class="btn btn-outline" style="justify-content:flex-start;gap:0.5rem">🏆 View Achievements</a>
+            <a href="progress.html" class="btn btn-outline" style="justify-content:flex-start;gap:0.5rem">📈 View Progress</a>
+            <button class="btn btn-outline" style="justify-content:flex-start;gap:0.5rem" onclick="if(confirm('Log out?')) { localStorage.removeItem('tp-session'); window.location.href='login.html'; }">🚪 Log Out</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div>
+        <!-- Enrolled Courses -->
+        <div class="profile-info-card">
+          <div class="profile-card-title">📚 Enrolled Courses</div>
+          <div id="profileEnrolledList"></div>
+        </div>
+
+        <!-- Activity Feed -->
+        <div class="profile-info-card">
+          <div class="profile-card-title">🕐 Recent Activity</div>
+          <div class="activity-feed" id="activityFeed" aria-label="Recent learning activity"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-main"><div class="container"><div class="footer-grid">
+    <div class="footer-brand"><a href="index.html" class="footer-logo"><img src="assets/logo-dark.svg" alt="TeacherPediaa" style="height:40px"></a><p class="footer-tagline">Empowering Learning, Enriching Minds!</p></div>
+    <div><h4 class="footer-heading">Navigation</h4><nav class="footer-links"><a href="index.html" class="footer-link">Home</a><a href="courses.html" class="footer-link">Courses</a><a href="dashboard.html" class="footer-link">Dashboard</a></nav></div>
+    <div><h4 class="footer-heading">Stay Updated</h4><div class="newsletter-form"><input type="email" class="newsletter-input" placeholder="Your email"><button class="newsletter-btn">Subscribe</button></div></div>
+  </div></div></div>
+  <div class="footer-bottom"><div class="container"><div class="footer-bottom-inner"><p class="footer-copyright">© 2025 <span>TeacherPediaa</span>. All rights reserved.</p><div class="footer-legal"><a href="#">Privacy</a><a href="#">Terms</a></div></div></div></div>
+</footer>
+
+<div class="toast-container" aria-live="polite"></div>
+<script src="js/main.js"></script>
+<script src="js/profile.js"></script>
+</body>
+</html>

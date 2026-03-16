@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Achievements – TeacherPediaa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/achievements.css">
+</head>
+<body class="achievements-page">
+
+<header class="site-header" role="banner">
+  <div class="header-inner">
+    <a href="index.html" class="header-logo"><img src="assets/logo.svg" alt="TeacherPediaa" class="logo-light"><img src="assets/logo-dark.svg" alt="TeacherPediaa" class="logo-dark"></a>
+    <nav class="header-nav">
+      <a href="index.html" class="nav-link">🏠 Home</a>
+      <a href="courses.html" class="nav-link">📚 Courses</a>
+      <a href="dashboard.html" class="nav-link">📊 Dashboard</a>
+      <a href="progress.html" class="nav-link">📈 Progress</a>
+      <a href="achievements.html" class="nav-link">🏆 Achievements</a>
+    </nav>
+    <div class="header-right">
+      <button class="dark-toggle" id="darkToggle" aria-label="Toggle dark mode"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+      <a href="profile.html" class="user-avatar" id="headerAvatar">AS</a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<aside class="mobile-sidebar" id="mobileSidebar">
+  <div class="sidebar-header"><a href="index.html"><img src="assets/logo.svg" style="height:36px" alt="TeacherPediaa"></a><button class="sidebar-close" id="sidebarClose">✕</button></div>
+  <nav class="sidebar-nav">
+    <a href="index.html" class="nav-link">🏠 Home</a>
+    <a href="courses.html" class="nav-link">📚 Courses</a>
+    <a href="dashboard.html" class="nav-link">📊 Dashboard</a>
+    <a href="progress.html" class="nav-link">📈 Progress</a>
+    <a href="achievements.html" class="nav-link">🏆 Achievements</a>
+    <a href="profile.html" class="nav-link">👤 Profile</a>
+  </nav>
+  <div class="sidebar-footer"><div class="sidebar-user" id="sidebarUser"><div class="user-avatar sidebar-avatar">AS</div><div class="user-info"><div class="name">Arjun Singh</div><div class="email">arjun@email.com</div></div></div></div>
+</aside>
+
+<main>
+  <section class="page-hero" style="background:linear-gradient(135deg,#0f172a,#1e293b);padding:3.5rem 0 2.5rem">
+    <div class="container"><div class="page-hero-inner">
+      <h1 style="color:white">Achievements 🏆</h1>
+      <p style="color:#94a3b8">Unlock badges, earn XP, view certificates and compete on the leaderboard.</p>
+    </div></div>
+  </section>
+
+  <div class="container">
+    <!-- XP Banner -->
+    <div style="padding:2rem 0 0">
+      <div class="xp-banner">
+        <div class="xp-banner-content">
+          <div class="xp-label">⚡ Total XP Points</div>
+          <div class="xp-value" id="xpValue">0</div>
+          <div class="xp-level" id="xpLevel">Level 1 Learner</div>
+        </div>
+        <div class="xp-progress">
+          <div style="font-size:0.78rem;color:#64748b;margin-bottom:0.4rem">Progress to next level</div>
+          <div class="xp-progress-bar"><div class="xp-progress-fill" id="xpProgressFill" style="width:0%"></div></div>
+          <div style="font-size:0.75rem;color:#64748b;margin-top:0.3rem" id="xpNext"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Badges -->
+    <div class="badges-section">
+      <div class="section-title">
+        <h2>🏅 My Badges</h2>
+        <span class="badge-pill badge-pill-primary" id="badgeCountLabel">0 earned</span>
+      </div>
+      <div class="badges-grid" id="badgesGrid" role="list" aria-label="Achievement badges"></div>
+    </div>
+
+    <!-- Certificates -->
+    <div class="certificates-section">
+      <div class="section-title">
+        <h2>📜 My Certificates</h2>
+      </div>
+      <div id="certificatesList"></div>
+    </div>
+
+    <!-- Leaderboard -->
+    <div class="leaderboard-section">
+      <div class="section-title">
+        <h2>🏆 Leaderboard</h2>
+        <span style="font-size:0.8rem;color:var(--color-text-muted)">Top 6 this month</span>
+      </div>
+      <div class="leaderboard-table">
+        <div class="lb-header">
+          <span>Rank</span><span>Student</span><span>XP Points</span><span>Badges</span><span></span>
+        </div>
+        <div id="leaderboard"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-main"><div class="container"><div class="footer-grid">
+    <div class="footer-brand"><a href="index.html" class="footer-logo"><img src="assets/logo-dark.svg" alt="TeacherPediaa" style="height:40px"></a><p class="footer-tagline">Empowering Learning, Enriching Minds!</p></div>
+    <div><h4 class="footer-heading">Navigation</h4><nav class="footer-links"><a href="index.html" class="footer-link">Home</a><a href="courses.html" class="footer-link">Courses</a><a href="progress.html" class="footer-link">Progress</a></nav></div>
+    <div><h4 class="footer-heading">Stay Updated</h4><div class="newsletter-form"><input type="email" class="newsletter-input" placeholder="Your email"><button class="newsletter-btn">Subscribe</button></div></div>
+  </div></div></div>
+  <div class="footer-bottom"><div class="container"><div class="footer-bottom-inner"><p class="footer-copyright">© 2025 <span>TeacherPediaa</span>. All rights reserved.</p><div class="footer-legal"><a href="#">Privacy</a><a href="#">Terms</a></div></div></div></div>
+</footer>
+
+<div class="toast-container" aria-live="polite"></div>
+<script src="js/main.js"></script>
+<script src="js/achievements.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const user = TP.getUser();
+    const badgeCountEl = document.getElementById('badgeCountLabel');
+    if (badgeCountEl && user) badgeCountEl.textContent = `${(user.badges || []).length} earned`;
+  });
+</script>
+</body>
+</html>

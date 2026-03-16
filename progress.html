@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Progress – TeacherPediaa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/progress.css">
+</head>
+<body class="progress-page">
+
+<header class="site-header" role="banner">
+  <div class="header-inner">
+    <a href="index.html" class="header-logo"><img src="assets/logo.svg" alt="TeacherPediaa" class="logo-light"><img src="assets/logo-dark.svg" alt="TeacherPediaa" class="logo-dark"></a>
+    <nav class="header-nav">
+      <a href="index.html" class="nav-link">🏠 Home</a>
+      <a href="courses.html" class="nav-link">📚 Courses</a>
+      <a href="dashboard.html" class="nav-link">📊 Dashboard</a>
+      <a href="progress.html" class="nav-link">📈 Progress</a>
+      <a href="achievements.html" class="nav-link">🏆 Achievements</a>
+    </nav>
+    <div class="header-right">
+      <button class="dark-toggle" id="darkToggle" aria-label="Toggle dark mode"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+      <a href="profile.html" class="user-avatar" id="headerAvatar">AS</a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<aside class="mobile-sidebar" id="mobileSidebar">
+  <div class="sidebar-header"><a href="index.html"><img src="assets/logo.svg" style="height:36px" alt="TeacherPediaa"></a><button class="sidebar-close" id="sidebarClose">✕</button></div>
+  <nav class="sidebar-nav">
+    <a href="index.html" class="nav-link">🏠 Home</a>
+    <a href="courses.html" class="nav-link">📚 Courses</a>
+    <a href="dashboard.html" class="nav-link">📊 Dashboard</a>
+    <a href="progress.html" class="nav-link">📈 Progress</a>
+    <a href="achievements.html" class="nav-link">🏆 Achievements</a>
+    <a href="profile.html" class="nav-link">👤 Profile</a>
+  </nav>
+  <div class="sidebar-footer"><div class="sidebar-user" id="sidebarUser"><div class="user-avatar sidebar-avatar">AS</div><div class="user-info"><div class="name">Arjun Singh</div><div class="email">arjun@email.com</div></div></div></div>
+</aside>
+
+<main>
+  <section class="page-hero" aria-label="Progress page header">
+    <div class="container"><div class="page-hero-inner">
+      <h1>My Learning Progress 📈</h1>
+      <p>Track your learning journey, analyse your stats, and stay motivated.</p>
+    </div></div>
+  </section>
+
+  <div class="container">
+    <!-- Stats -->
+    <div class="progress-stats-grid" role="list" aria-label="Learning statistics">
+      <div class="progress-stat-card" role="listitem">
+        <div class="pstat-icon" style="background:rgba(249,115,22,0.12)">✅</div>
+        <div class="pstat-value" id="pstatLessons">0</div>
+        <div class="pstat-label">Lessons Completed</div>
+      </div>
+      <div class="progress-stat-card" role="listitem">
+        <div class="pstat-icon" style="background:rgba(29,78,216,0.12)">⏱</div>
+        <div class="pstat-value" id="pstatHours">0</div>
+        <div class="pstat-label">Hours Learned</div>
+      </div>
+      <div class="progress-stat-card" role="listitem">
+        <div class="pstat-icon" style="background:rgba(249,115,22,0.12)">🔥</div>
+        <div class="pstat-value" id="pstatStreak">0</div>
+        <div class="pstat-label">Day Streak</div>
+      </div>
+    </div>
+
+    <!-- SVG Progress Rings -->
+    <div class="section-title">
+      <h2>📊 Course Completion</h2>
+    </div>
+    <div class="rings-section" id="progressRings" role="list" aria-label="Course progress rings"></div>
+
+    <!-- Course Progress Bars -->
+    <div class="section-title progress-courses">
+      <h2>📚 Detailed Course Progress</h2>
+    </div>
+    <div id="courseProgressList"></div>
+
+    <!-- Weekly Activity Chart -->
+    <div class="weekly-chart-section" aria-label="Weekly learning activity chart">
+      <div class="weekly-chart-header">
+        <h3>📅 This Week's Activity</h3>
+        <div class="chart-legend">
+          <div class="legend-item"><div class="legend-dot" style="background:var(--color-primary)"></div>Lessons</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--color-secondary)"></div>Hours</div>
+        </div>
+      </div>
+      <div style="padding-left:2.5rem">
+        <div class="bar-chart" id="weeklyChart" role="img" aria-label="Weekly activity bar chart"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-main"><div class="container"><div class="footer-grid">
+    <div class="footer-brand"><a href="index.html" class="footer-logo"><img src="assets/logo-dark.svg" alt="TeacherPediaa" style="height:40px"></a><p class="footer-tagline">Empowering Learning, Enriching Minds!</p></div>
+    <div><h4 class="footer-heading">Navigation</h4><nav class="footer-links"><a href="index.html" class="footer-link">Home</a><a href="courses.html" class="footer-link">Courses</a><a href="dashboard.html" class="footer-link">Dashboard</a></nav></div>
+    <div><h4 class="footer-heading">Stay Updated</h4><div class="newsletter-form"><input type="email" class="newsletter-input" placeholder="Your email"><button class="newsletter-btn">Subscribe</button></div></div>
+  </div></div></div>
+  <div class="footer-bottom"><div class="container"><div class="footer-bottom-inner"><p class="footer-copyright">© 2025 <span>TeacherPediaa</span>. All rights reserved.</p><div class="footer-legal"><a href="#">Privacy</a><a href="#">Terms</a></div></div></div></div>
+</footer>
+
+<div class="toast-container" aria-live="polite"></div>
+<script src="js/main.js"></script>
+<script src="js/progress.js"></script>
+</body>
+</html>

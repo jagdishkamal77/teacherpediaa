@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz – TeacherPediaa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/quiz.css">
+</head>
+<body class="quiz-page">
+
+<header class="site-header" role="banner">
+  <div class="header-inner">
+    <a href="index.html" class="header-logo"><img src="assets/logo.svg" alt="TeacherPediaa" class="logo-light"><img src="assets/logo-dark.svg" alt="TeacherPediaa" class="logo-dark"></a>
+    <div class="header-right">
+      <button class="dark-toggle" id="darkToggle" aria-label="Toggle dark mode"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+      <a href="profile.html" class="user-avatar" id="headerAvatar">AS</a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<aside class="mobile-sidebar" id="mobileSidebar">
+  <div class="sidebar-header"><a href="index.html"><img src="assets/logo.svg" alt="TeacherPediaa" style="height:36px"></a><button class="sidebar-close" id="sidebarClose">✕</button></div>
+  <nav class="sidebar-nav">
+    <a href="courses.html" class="nav-link">📚 Courses</a>
+    <a href="dashboard.html" class="nav-link">📊 Dashboard</a>
+  </nav>
+  <div class="sidebar-footer"><div class="sidebar-user" id="sidebarUser"><div class="user-avatar sidebar-avatar">AS</div><div class="user-info"><div class="name">Arjun Singh</div><div class="email">arjun@email.com</div></div></div></div>
+</aside>
+
+<main id="quizWrapper">
+  <div class="quiz-container">
+    <div id="quizContent">
+      <!-- Quiz Header -->
+      <div class="quiz-header">
+        <div class="quiz-info">
+          <h2 id="quizTitle">Quiz</h2>
+          <p id="quizCourse">Loading...</p>
+        </div>
+        <div class="quiz-timer" id="quizTimer">
+          <div class="timer-label">Time Left</div>
+          <div class="timer-value" id="timerValue">05:00</div>
+        </div>
+      </div>
+
+      <!-- Progress -->
+      <div class="quiz-progress-section">
+        <div class="quiz-progress-label">
+          <span>Progress</span>
+          <span class="current" id="progressLabel">1 / 5</span>
+        </div>
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill" id="quizProgressFill" style="width:20%"></div>
+        </div>
+      </div>
+
+      <!-- Question -->
+      <div class="question-card" id="questionCard">
+        <div class="question-number" id="questionNumber">Question 1 of 5</div>
+        <div class="question-text" id="questionText">Loading question...</div>
+        <div class="answers-grid" id="answersGrid" role="radiogroup" aria-label="Answer choices"></div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="quiz-nav">
+        <button class="btn btn-outline" id="prevQuizBtn" disabled aria-label="Previous question">← Prev</button>
+        <div class="quiz-dots" id="quizDots" role="navigation" aria-label="Question navigation"></div>
+        <button class="btn btn-primary" id="nextQuizBtn" aria-label="Next question">Next →</button>
+      </div>
+    </div>
+
+    <!-- Results (hidden initially) -->
+    <div id="quizResults" style="display:none"></div>
+  </div>
+</main>
+
+<div class="toast-container" aria-live="polite"></div>
+<script src="js/main.js"></script>
+<script src="js/quiz.js"></script>
+</body>
+</html>
